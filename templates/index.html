@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Branches in Trouble</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            text-align: center;
+        }
+        input {
+            padding: 10px;
+            width: 300px;
+            margin-bottom: 10px;
+        }
+        button {
+            padding: 10px 20px;
+        }
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Enter the Secret Key</h1>
+        <input type="text" id="secretKey" placeholder="Enter the key from the git history">
+        <button onclick="getKey()">Get Flag</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        async function getKey() {
+            const key = document.getElementById('secretKey').value;
+            const resultDiv = document.getElementById('result');
+
+            try {
+                const response = await fetch('/expose_for_server', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ key: key })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    resultDiv.textContent = `Flag: ${data.flag}`;
+                    resultDiv.style.color = 'green';
+                } else {
+                    resultDiv.textContent = `Error: ${data.error}`;
+                    resultDiv.style.color = 'red';
+                }
+            } catch (error) {
+                resultDiv.textContent = 'An error occurred.';
+                resultDiv.style.color = 'red';
+            }
+        }
+    </script>
+</body>
+</html>
